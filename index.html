@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find the Right Life Insurance Coverage</title>
+  <meta name="description" content="A client-friendly life insurance assessment to help visitors explore coverage options before connecting with an advisor." />
+  <link rel="preconnect" href="https://images.squarespace-cdn.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/58e24a2103596ea5849c3f9c/1554935569068-KNKRPAF7IAQ6M0JQNF7M/CDP+-+Rev.1+-+INC.png?format=1500w"
+          alt="CDP Insurance Services Logo"
+          class="brand-logo"
+        />
+      </div>
+      <div class="topbar-cta">Find the life insurance that fits your family, your budget, and your future</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Find the right coverage for your needs</div>
+        <h1>Not sure what type of life insurance fits your goals?</h1>
+        <p>
+          Take this quick assessment to identify which type of coverage may fit your needs based on your goals,
+          budget, timeline, and health profile. It is a simple first step before a personalized conversation.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#assessment">Take the Assessment</a>
+          <a class="btn btn-secondary" href="#how-it-works">How It Works</a>
+        </div>
+        <div class="hero-points">
+          <div class="point">Understand whether term, permanent, or cash value-focused coverage may make the most sense</div>
+          <div class="point">Clarify whether your need is income replacement, debt protection, legacy planning, or accumulation</div>
+          <div class="point">Get a recommendation summary you can discuss with your advisor</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>What this helps uncover</h3>
+        <ul>
+          <li>Short-term protection vs. long-term planning</li>
+          <li>Budget sensitivity and premium flexibility</li>
+          <li>Interest in building cash value</li>
+          <li>Family protection, mortgage coverage, estate planning, or business planning</li>
+          <li>Whether underwriting or product design may matter more in your case</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>
+          This quick assessment helps you understand your options in a clear, simple way. You’ll get a personalized starting point so you can move forward with confidence when you connect with your advisor.
+        </p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Answer a few questions</h3>
+          <p>Tell us what you want the policy to do, how long the need may last, and whether you care about cash value growth.</p>
+        </div>
+        <div class="card">
+          <h3>2. Review your result</h3>
+          <p>Based on your responses, the page suggests a likely direction such as term life, permanent coverage, or an accumulation-focused solution.</p>
+        </div>
+        <div class="card">
+          <h3>3. Connect with your advisor</h3>
+          <p>Your result becomes the starting point for a more tailored discussion around carrier options, underwriting, and premium structure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="assessment">
+    <div class="container">
+      <div class="section-header">
+        <h2>Find Your Ideal Life Insurance Coverage</h2>
+        <p>Complete the questions below to receive a preliminary recommendation.</p>
+      </div>
+
+      <div class="assessment-wrap">
+        <div class="assessment-intro">
+          Please answer as accurately as you can. Your result is meant to guide the next conversation, not serve as a final product recommendation.
+        </div>
+
+        <form id="lifeAssessmentForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" />
+            </div>
+
+            <div class="field full">
+              <label for="goal">What is your primary goal?</label>
+              <select id="goal" name="goal" required>
+                <option value="">Select one</option>
+                <option value="protection">Protect my family or replace income</option>
+                <option value="mortgage">Cover a mortgage or specific debt</option>
+                <option value="legacy">Leave money behind for children or heirs</option>
+                <option value="business">Support business planning or key person coverage</option>
+                <option value="cashvalue">Build cash value alongside protection</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="timeline">How long do you expect the need to last?</label>
+              <select id="timeline" name="timeline" required>
+                <option value="">Select one</option>
+                <option value="10-20">10 to 20 years</option>
+                <option value="20plus">More than 20 years</option>
+                <option value="lifetime">I want coverage that can last my lifetime</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="budget">What best describes your premium preference?</label>
+              <select id="budget" name="budget" required>
+                <option value="">Select one</option>
+                <option value="lowest">I want the lowest cost for the most coverage</option>
+                <option value="balanced">I want a balance of cost and long-term value</option>
+                <option value="flexible">I can spend more for flexibility or cash value</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cashInterest">How important is cash value growth?</label>
+              <select id="cashInterest" name="cashInterest" required>
+                <option value="">Select one</option>
+                <option value="none">Not important</option>
+                <option value="some">Somewhat important</option>
+                <option value="high">Very important</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="health">How would you describe your health?</label>
+              <select id="health" name="health" required>
+                <option value="">Select one</option>
+                <option value="excellent">Excellent, no major issues</option>
+                <option value="good">Generally good with minor issues</option>
+                <option value="moderate">Some ongoing concerns or medication</option>
+                <option value="complex">More complex health history</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="notes">Anything else you want an advisor to know?</label>
+              <textarea id="notes" name="notes" placeholder="Optional notes, such as age range, family situation, business needs, or prior coverage"></textarea>
+              <div class="helper">Optional, but helpful for follow-up.</div>
+            </div>
+          </div>
+
+          <div class="assessment-actions">
+            <button class="btn btn-primary" type="submit">See My Recommendation</button>
+            <button class="btn btn-secondary btn-secondary-dark" type="reset" id="resetBtn">Start Over</button>
+          </div>
+        </form>
+
+        <div class="result" id="resultBox" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Ready to review your options with your advisor?</h2>
+          <div>Use this assessment as the starting point for a more personalized life insurance conversation.</div>
+        </div>
+        <a class="btn btn-primary" href="mailto:advisor@youragency.com?subject=Life%20Insurance%20Assessment%20Follow-Up">Request a Follow-Up</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      Insurance products are subject to underwriting, policy terms, carrier guidelines, and availability. This page is for educational and marketing use only.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
