@@ -4,19 +4,85 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Find the Right Life Insurance Coverage</title>
-  <meta name="description" content="A client-friendly life insurance assessment to help visitors explore coverage options before connecting with an advisor." />
-  <link rel="preconnect" href="https://images.squarespace-cdn.com" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --primary: #1f4e79;
+      --primary-dark: #163a5c;
+      --secondary: #5fa3d3;
+      --light: #eef5fb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --bg: #f4f8fc;
+      --border: #d6e3f1;
+      --success: #1f7a8c;
+      --warning-bg: #f8fbff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar { background: var(--white); color: var(--text); padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .topbar-cta { font-size: 0.95rem; color: var(--primary); font-weight: 500; }
+    .hero { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); padding: 72px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+    .eyebrow { display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; margin-bottom: 16px; }
+    h1 { margin: 0 0 16px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; }
+    .hero p { font-size: 1.1rem; max-width: 720px; margin: 0 0 24px; color: rgba(255,255,255,.92); }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn { appearance: none; border: none; border-radius: 10px; padding: 14px 20px; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; transition: transform .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--secondary); color: #0f2742; }
+    .btn-secondary { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.28); }
+    .btn-reset { background: #e7eef6; color: var(--primary-dark); border: 1px solid var(--border); }
+    .hero-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .point { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px; font-size: 0.95rem; }
+    .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 22px; backdrop-filter: blur(6px); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+    .hero-card h3 { margin-top: 0; margin-bottom: 10px; font-size: 1.25rem; }
+    .hero-card ul { margin: 0; padding-left: 20px; color: rgba(255,255,255,.92); }
+    section { padding: 56px 0; }
+    .section-header { max-width: 760px; margin-bottom: 28px; }
+    .section-header h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--primary-dark); }
+    .section-header p { margin: 0; color: var(--muted); font-size: 1.04rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(15,39,66,.05); }
+    .card h3 { margin-top: 0; margin-bottom: 10px; color: var(--primary-dark); }
+    .card p { margin: 0; color: var(--muted); }
+    .assessment-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: 0 12px 30px rgba(15,39,66,.06); }
+    .assessment-intro { margin-bottom: 24px; color: var(--muted); }
+    .subsection-label { margin: 6px 0 18px; padding: 14px 16px; background: var(--warning-bg); border: 1px solid var(--border); border-radius: 14px; color: var(--primary-dark); font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 700; color: var(--primary-dark); font-size: 0.96rem; }
+    input, select, textarea { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 1rem; background: #fff; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(95,163,211,.28); border-color: var(--secondary); }
+    textarea { resize: vertical; min-height: 100px; }
+    .helper { color: var(--muted); font-size: 0.88rem; margin-top: -2px; }
+    .assessment-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .result { margin-top: 28px; padding: 22px; border-radius: 16px; background: var(--light); border: 1px solid #c8def1; display: none; }
+    .result.active { display: block; }
+    .result h3 { margin-top: 0; color: var(--primary-dark); }
+    .result-badge { display: inline-block; background: var(--success); color: var(--white); border-radius: 999px; padding: 7px 12px; font-size: 0.84rem; font-weight: 700; margin-bottom: 12px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 8px; }
+    .detail-chip { background: #ffffff; border: 1px solid #c8def1; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; }
+    .detail-chip strong { display: block; color: var(--primary-dark); margin-bottom: 4px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .result p, .result li { color: #234; }
+    .result ul { padding-left: 20px; margin-bottom: 0; }
+    .cta-band { background: var(--primary); color: var(--white); border-radius: 22px; padding: 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .cta-band h2 { color: var(--white); margin: 0 0 10px; }
+    .footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.92rem; }
+    @media (max-width: 960px) {
+      .hero-grid, .cards, .form-grid, .hero-points, .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <img
-          src="https://images.squarespace-cdn.com/content/v1/58e24a2103596ea5849c3f9c/1554935569068-KNKRPAF7IAQ6M0JQNF7M/CDP+-+Rev.1+-+INC.png?format=1500w"
-          alt="CDP Insurance Services Logo"
-          class="brand-logo"
-        />
+      <div class="brand" style="display:flex; align-items:center; gap:10px;">
+        <img src="https://images.squarespace-cdn.com/content/v1/58e24a2103596ea5849c3f9c/1554935569068-KNKRPAF7IAQ6M0JQNF7M/CDP+-+Rev.1+-+INC.png?format=1500w" alt="CDP Insurance Services Logo" style="height:65px; width:auto; display:block;" />
       </div>
       <div class="topbar-cta">Find the life insurance that fits your family, your budget, and your future</div>
     </div>
@@ -25,11 +91,11 @@
   <header class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Find the right coverage for your needs</div>
+        <div class="eyebrow">Independent Life Insurance Assessment</div>
         <h1>Not sure what type of life insurance fits your goals?</h1>
         <p>
           Take this quick assessment to identify which type of coverage may fit your needs based on your goals,
-          budget, timeline, and health profile. It is a simple first step before a personalized conversation.
+          budget, timeline, health profile, and a few quote-related details. It is a simple first step before a personalized conversation.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#assessment">Take the Assessment</a>
@@ -38,7 +104,7 @@
         <div class="hero-points">
           <div class="point">Understand whether term, permanent, or cash value-focused coverage may make the most sense</div>
           <div class="point">Clarify whether your need is income replacement, debt protection, legacy planning, or accumulation</div>
-          <div class="point">Get a recommendation summary you can discuss with your advisor</div>
+          <div class="point">Give your advisor quote-ready basics like age, gender, and tobacco use</div>
         </div>
       </div>
       <div class="hero-card">
@@ -59,13 +125,13 @@
       <div class="section-header">
         <h2>How It Works</h2>
         <p>
-          This quick assessment helps you understand your options in a clear, simple way. You’ll get a personalized starting point so you can move forward with confidence when you connect with your advisor.
+          This quick assessment gives you a simple starting point to understand your options. It’s not a final recommendation, but it helps you get closer to the right coverage before speaking with your advisor.
         </p>
       </div>
       <div class="cards">
         <div class="card">
           <h3>1. Answer a few questions</h3>
-          <p>Tell us what you want the policy to do, how long the need may last, and whether you care about cash value growth.</p>
+          <p>Tell us what you want the policy to do, how long the need may last, whether you care about cash value growth, and a few details that help your advisor prepare quote options.</p>
         </div>
         <div class="card">
           <h3>2. Review your result</h3>
@@ -116,7 +182,7 @@
             </div>
 
             <div class="field">
-              <label for="timeline">How long do you expect the need to last?</label>
+              <label for="timeline">About how long would you want your life insurance coverage to last?</label>
               <select id="timeline" name="timeline" required>
                 <option value="">Select one</option>
                 <option value="10-20">10 to 20 years</option>
@@ -158,15 +224,43 @@
             </div>
 
             <div class="field full">
+              <div class="subsection-label">A few details to help personalize your results</div>
+            </div>
+
+            <div class="field">
+              <label for="age">What is your exact age?</label>
+              <input id="age" name="age" type="number" min="0" max="100" step="1" required placeholder="Enter your age" />
+            </div>
+
+            <div class="field">
+              <label for="gender">What is your gender?</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select one</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="tobacco">Do you currently use tobacco or nicotine products?</label>
+              <select id="tobacco" name="tobacco" required>
+                <option value="">Select one</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+              <div class="helper">This helps your advisor prepare more accurate preliminary quote options.</div>
+            </div>
+
+            <div class="field full">
               <label for="notes">Anything else you want an advisor to know?</label>
-              <textarea id="notes" name="notes" placeholder="Optional notes, such as age range, family situation, business needs, or prior coverage"></textarea>
+              <textarea id="notes" name="notes" placeholder="Optional notes, such as family situation, business needs, or prior coverage"></textarea>
               <div class="helper">Optional, but helpful for follow-up.</div>
             </div>
           </div>
 
           <div class="assessment-actions">
             <button class="btn btn-primary" type="submit">See My Recommendation</button>
-            <button class="btn btn-secondary btn-secondary-dark" type="reset" id="resetBtn">Start Over</button>
+            <button class="btn btn-reset" type="reset" id="resetBtn">Start Over</button>
           </div>
         </form>
 
@@ -193,6 +287,146 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    const form = document.getElementById('lifeAssessmentForm');
+    const resultBox = document.getElementById('resultBox');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function formatGender(value) {
+      if (value === 'male') return 'Male';
+      if (value === 'female') return 'Female';
+      return 'Not provided';
+    }
+
+    function formatTobacco(value) {
+      if (value === 'yes') return 'Yes';
+      if (value === 'no') return 'No';
+      return 'Not provided';
+    }
+
+    function getRecommendation(data) {
+      const { goal, timeline, budget, cashInterest, health, age, tobacco } = data;
+      let recommendation = 'Explore a personalized mix of term and permanent coverage';
+      let badge = 'Preliminary Direction';
+      let why = [];
+      let nextSteps = [];
+
+      const ageNum = Number(age);
+      const wantsLowCost = budget === 'lowest';
+      const wantsCash = cashInterest === 'high' || goal === 'cashvalue';
+      const permanentNeed = timeline === 'lifetime' || goal === 'legacy' || goal === 'business';
+      const underwritingSensitive = health === 'moderate' || health === 'complex' || tobacco === 'yes';
+
+      if ((goal === 'protection' || goal === 'mortgage') && wantsLowCost && cashInterest === 'none' && (timeline === '10-20' || timeline === '20plus') && !underwritingSensitive) {
+        recommendation = 'Term Life Insurance is likely the best fit';
+        badge = 'Term Life';
+        why = [
+          'Primary objective is protection or debt coverage.',
+          'You prefer the lowest cost for maximum death benefit.',
+          'Your need appears to be time-bound rather than permanent.'
+        ];
+        nextSteps = [
+          'Evaluate 10, 20, or 30-year level term options.',
+          'Confirm coverage amount based on income, debt, and dependents.',
+          'Consider conversion options if long-term needs may change.'
+        ];
+      } else if (wantsCash && permanentNeed && !underwritingSensitive) {
+        recommendation = 'Whole Life or Indexed Universal Life (IUL) may be a strong fit';
+        badge = 'Permanent Coverage';
+        why = [
+          'You indicated a long-term or lifetime need.',
+          'Cash value growth is important to you.',
+          'You may benefit from guarantees (Whole Life) or growth potential (IUL).'
+        ];
+        nextSteps = [
+          'Compare Whole Life guarantees vs IUL flexibility and upside potential.',
+          'Review long-term funding strategy and premium commitment.',
+          'Align design with protection vs accumulation priorities.'
+        ];
+      } else if (goal === 'cashvalue' || (cashInterest === 'high' && budget !== 'lowest')) {
+        recommendation = 'Indexed Universal Life (IUL) or Universal Life (UL) may be the best fit';
+        badge = 'Cash Value Focus';
+        why = [
+          'You are prioritizing accumulation alongside protection.',
+          'You are open to higher premiums for flexibility and growth.',
+          'IUL and UL structures allow for customizable funding and performance potential.'
+        ];
+        nextSteps = [
+          'Review indexed vs fixed crediting strategies.',
+          'Stress test policy performance under different assumptions.',
+          'Ensure funding levels are sufficient for long-term sustainability.'
+        ];
+      } else if (underwritingSensitive) {
+        recommendation = 'Carrier selection and product type will depend heavily on underwriting';
+        badge = 'Underwriting Strategy';
+        why = [
+          'Health history and tobacco use can materially affect pricing and eligibility.',
+          'Different carriers specialize in different risk profiles.',
+          'Product choice may be secondary to approval terms and rating class.'
+        ];
+        nextSteps = [
+          'Consider informal underwriting before applying.',
+          'Work with an advisor to identify favorable carriers.',
+          'Compare term and permanent options based on actual offers.'
+        ];
+      } else {
+        recommendation = 'A combination of Term Life and Permanent Coverage may be optimal';
+        badge = 'Blended Strategy';
+        why = [
+          'You may have both short-term and long-term objectives.',
+          'Balancing affordability with long-term planning appears important.',
+          'A layered approach can provide flexibility and efficiency.'
+        ];
+        nextSteps = [
+          'Use term for maximum immediate coverage.',
+          'Layer in IUL or Whole Life for long-term goals.',
+          'Adjust allocation based on budget and priorities.'
+        ];
+      }
+
+      if (!Number.isNaN(ageNum) && ageNum >= 55 && recommendation.includes('Term Life')) {
+        why.push('Because age can affect term pricing, your advisor may also compare permanent options for long-term efficiency.');
+      }
+
+      return { recommendation, badge, why, nextSteps };
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      const result = getRecommendation(data);
+      const userName = data.name ? data.name.trim() : '';
+
+      resultBox.innerHTML = `
+        <div class="result-badge">${result.badge}</div>
+        <h3>${userName ? userName + ', you are most aligned with:' : 'You are most aligned with:'}</h3>
+        <p><strong>${result.recommendation}</strong></p>
+        <p>This reflects the product type or strategy that best matches your inputs and the quote-related details you provided.</p>
+
+        <div class="detail-grid">
+          <div class="detail-chip"><strong>Age</strong>${data.age || 'Not provided'}</div>
+          <div class="detail-chip"><strong>Gender</strong>${formatGender(data.gender)}</div>
+          <div class="detail-chip"><strong>Tobacco Use</strong>${formatTobacco(data.tobacco)}</div>
+        </div>
+
+        <p>This recommendation is based on the goals and preferences you selected.</p>
+        <ul>
+          ${result.why.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+        <p><strong>Suggested next steps:</strong></p>
+        <ul>
+          ${result.nextSteps.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+      resultBox.classList.add('active');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    resetBtn.addEventListener('click', function () {
+      resultBox.classList.remove('active');
+      resultBox.innerHTML = '';
+    });
+  </script>
 </body>
 </html>
